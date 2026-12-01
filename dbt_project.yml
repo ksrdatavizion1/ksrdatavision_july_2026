@@ -40,5 +40,9 @@ models:
     raw:
       +materialized: table
       +database: DBT_LABS
-      +schema: RAW
+      +schema: RAW_SCHEMA
       +transient: false
+      order_merge:
+        +materialized: incremental
+        +incremental_strategy: merge
+        +unique_key: order_id

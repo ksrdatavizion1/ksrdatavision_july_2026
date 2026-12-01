@@ -7,6 +7,8 @@ sources:
     tables:
       - name: Cust   #logical name
         identifier: CUSTOMER  #actula table name
+      - name: ord
+        identifier: orders
       
   - name : raw_data2
     schema: PROD_SCH  #sch of source
