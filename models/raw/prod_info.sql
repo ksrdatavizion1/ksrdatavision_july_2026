@@ -15,6 +15,6 @@ SELECT
     p.CATEGORY,
     p.PRICE,
     p.PURCHASE_DATE
-from {{ source('raw_data', 'Cust') }} c
+from {{ ref('prod_cust') }} c
 join {{ source('raw_data2', 'prod') }} p
 on c.CUSTOMER_ID = p.CUSTOMER_ID

@@ -42,7 +42,26 @@ models:
       +database: DBT_LABS
       +schema: RAW_SCHEMA
       +transient: false
+      +tags: raw
       order_merge:
         +materialized: incremental
         +incremental_strategy: merge
         +unique_key: order_id
+
+seeds: 
+  my_new_project:
+    +schema: RAW_SCHEMA
+    +database: DBT_LABS
+    +enabled: true
+    country_popluation: #seed name 
+      +schema: SILVER_SCH
+      +column_types:
+        country_code : varchar(200)
+        population_millions: number(10,0)
+        gdp_usd_billions : number(10,0)
+    country_internet:
+      +delimiter: '|'
+      +quote_columns: true
+      +schema: SILVER_SCH
+       
+       

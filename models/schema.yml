@@ -1,0 +1,18 @@
+version: 2
+
+models:
+  - name: prod_info
+    config:
+      tags: raw
+    description: 'This is table that have all prod info with customer'
+    columns:
+      - name: CUSTOMER_ID
+        tests:
+          - unique
+          - not_null
+
+  - name: prod_cust
+    columns:
+      - name: PHONE
+        tests:
+          - value_len

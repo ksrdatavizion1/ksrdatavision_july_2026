@@ -9,7 +9,40 @@ sources:
         identifier: CUSTOMER  #actula table name
       - name: ord
         identifier: orders
-      
+      - name: supply
+        identifier: SUPPLY_CHAIN_ORDERS
+      - name : tele_plan
+        identifier: TELECOM_PLANS
+        columns:
+          - name: customer_id 
+            tests:
+              - relationships:
+                  arguments :
+                    to: source('raw_data', 'tele_customer')
+                    field: customer_id
+                    name : rel_test
+      - name : tele_customer 
+        identifier: TELECOM_CUSTOMERS
+        columns:
+          - name: customer_id
+            tests:
+              - not_null
+              - unique
+          - name: email 
+            tests:
+              - not_null
+          - name: gender 
+            tests:
+              - accepted_values:
+                  arguments: 
+                    values: ['Male', 'Female']
+          - name: age
+            tests:
+              - value_range:
+                  arguments: 
+                    min_v : 25
+                    max_v : 60
+                    severity : warn
   - name : raw_data2
     schema: PROD_SCH  #sch of source
     database: SNOWFLAKE_DBT_DATA  # db of source
